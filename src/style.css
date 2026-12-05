@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@source not "../legacy";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --color-ink: #0B0D12;
+  --color-paper: #F6F6F6;
+  --color-fog: #EDEDED;
+  --color-lime: #B7E37A;
+  --color-lime2: #79B640;
+}
+
+/* Industrial UI primitives */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(rgb(183 227 122 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(183 227 122 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility clip-panel {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+@utility hazard {
+  background: repeating-linear-gradient(-45deg, var(--color-lime) 0 10px, transparent 10px 20px);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Periodic RGB-split jitter for headings: idle most of the cycle, short burst at the end */
+@keyframes glitch-text {
+  0%, 90%, 100% { text-shadow: none; transform: none; }
+  91% { text-shadow: -3px 0 rgb(255 0 90 / .7), 3px 0 rgb(0 220 255 / .7); transform: translateX(2px); }
+  93% { text-shadow: 2px 0 rgb(255 0 90 / .7), -2px 0 rgb(183 227 122 / .8); transform: translateX(-3px) skewX(-6deg); }
+  95% { text-shadow: -1px 0 rgb(0 220 255 / .7), 1px 0 rgb(255 0 90 / .7); transform: translateX(1px); }
+  97% { text-shadow: none; transform: none; }
+}
+@utility glitch-text {
+  animation: glitch-text 5s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text { animation: none; }
+}
+
+/* Short jitter when a brain region lights up */
+@keyframes brain-glitch {
+  0% { opacity: 0; transform: translateX(-6px); }
+  20% { opacity: 1; transform: translateX(4px); }
+  40% { opacity: .4; transform: translateX(-2px); }
+  60% { opacity: 1; transform: none; }
+  100% { opacity: 1; }
+}
+.brain-glitch { animation: brain-glitch .3s steps(1) both; transform-box: fill-box; }
+
+/* Intro exit: glitch out */
+@keyframes glitch-out {
+  0% { opacity: 1; transform: none; filter: none; }
+  25% { transform: translateX(-12px) skewX(8deg); filter: drop-shadow(6px 0 rgb(255 0 90 / .7)) drop-shadow(-6px 0 rgb(0 220 255 / .7)); }
+  50% { opacity: .6; transform: translateX(10px) scaleY(.96); }
+  75% { opacity: .3; transform: translateX(-4px) skewX(-10deg); }
+  100% { opacity: 0; transform: scaleY(.02); }
+}
+.glitch-out-leave-active { animation: glitch-out .45s steps(4) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brain-glitch, .glitch-out-leave-active { animation: none; }
+}
