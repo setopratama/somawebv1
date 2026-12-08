@@ -20,7 +20,7 @@ const entered = ref(location.hash.length > 1)
       <NoiseGlitch />
     </div>
 
-    <Transition name="glitch-out" mode="out-in">
+    <Transition name="fly-in" mode="out-in">
       <BrainIntro v-if="!entered" class="relative" @enter="entered = true" />
       <div v-else class="relative">
         <SiteHeader />

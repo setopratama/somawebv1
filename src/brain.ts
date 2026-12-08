@@ -82,15 +82,28 @@ export function regionCenter(key: RegionKey): [number, number] {
   return [ns.reduce((s, n) => s + n.x, 0) / ns.length, ns.reduce((s, n) => s + n.y, 0) / ns.length]
 }
 
-export function nearestRegion(x: number, y: number, maxDist = 28): RegionKey | null {
-  let best: BrainNode | null = null
+// neighbours per node (links only exist inside one hemisphere, so signals never cross the midline)
+export const ADJ: number[][] = NODES.map(() => [])
+for (const [a, b] of EDGES) {
+  ADJ[a].push(b)
+  ADJ[b].push(a)
+}
+
+/** Index of the node closest to (x, y) within maxDist, or -1. */
+export function nearestNode(x: number, y: number, maxDist = 28): number {
+  let best = -1
   let bd = maxDist * maxDist
-  for (const n of NODES) {
+  NODES.forEach((n, i) => {
     const d = (n.x - x) ** 2 + (n.y - y) ** 2
     if (d < bd) {
       bd = d
-      best = n
+      best = i
     }
-  }
-  return best?.region ?? null
+  })
+  return best
+}
+
+export function nearestRegion(x: number, y: number, maxDist = 28): RegionKey | null {
+  const i = nearestNode(x, y, maxDist)
+  return i < 0 ? null : NODES[i].region
 }

@@ -85,6 +85,7 @@ export const intro = {
   title: 'The mind behind your product',
   hint: 'Hover over the brain to explore what we do',
   enter: 'Enter Site',
+  loading: 'Initializing neural core',
   regions: [
     { side: 'L', lobe: 'frontal', name: 'Left Frontal Lobe', fn: 'Logic, reasoning & problem solving', skill: 'Backend Engineering', items: ['API design', 'Databases', 'System architecture'] },
     { side: 'R', lobe: 'frontal', name: 'Right Frontal Lobe', fn: 'Planning, creativity & decision making', skill: 'Digital Strategy & Marketing', items: ['Growth strategy', 'SEO & campaigns', 'Analytics'] },

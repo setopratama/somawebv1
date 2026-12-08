@@ -54,16 +54,16 @@ html { scroll-behavior: smooth; }
 }
 .brain-glitch { animation: brain-glitch .3s steps(1) both; transform-box: fill-box; }
 
-/* Intro exit: glitch out */
-@keyframes glitch-out {
-  0% { opacity: 1; transform: none; filter: none; }
-  25% { transform: translateX(-12px) skewX(8deg); filter: drop-shadow(6px 0 rgb(255 0 90 / .7)) drop-shadow(-6px 0 rgb(0 220 255 / .7)); }
-  50% { opacity: .6; transform: translateX(10px) scaleY(.96); }
-  75% { opacity: .3; transform: translateX(-4px) skewX(-10deg); }
-  100% { opacity: 0; transform: scaleY(.02); }
-}
-.glitch-out-leave-active { animation: glitch-out .45s steps(4) both; }
+/* Boot loader flicker */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.blink { animation: blink .8s steps(2, jump-none) infinite; }
+.blink-soft { animation: blink 1.2s steps(3, jump-none) infinite; }
+
+/* Site fades in after the brain bursts */
+.fly-in-enter-active { transition: opacity .6s ease-out; }
+.fly-in-enter-from { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .brain-glitch, .glitch-out-leave-active { animation: none; }
+  .brain-glitch, .blink, .blink-soft { animation: none; }
+  .fly-in-enter-active { transition: none; }
 }
